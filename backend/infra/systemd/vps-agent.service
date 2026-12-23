@@ -1,0 +1,15 @@
+[Unit]
+Description=VPS Hypervisor Agent
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/lib/vps/app
+Environment=PYTHONPATH=/var/lib/vps/app
+ExecStart=/usr/bin/python3 -m uvicorn backend.agent.main:app --host 127.0.0.1 --port 8001
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

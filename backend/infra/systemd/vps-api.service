@@ -1,0 +1,15 @@
+[Unit]
+Description=VPS Core API Service
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/lib/vps/app
+Environment=PYTHONPATH=/var/lib/vps/app
+ExecStart=/usr/bin/python3 -m uvicorn backend.api.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

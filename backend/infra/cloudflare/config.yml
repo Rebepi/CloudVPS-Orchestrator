@@ -1,0 +1,11 @@
+tunnel: auto
+credentials-file: /etc/cloudflared/cert.json
+
+ingress:
+  - hostname: panel.ejemplo.com
+    service: http://127.0.0.1:28000
+  - hostname: api.ejemplo.com
+    service: http://127.0.0.1:8000
+  - hostname: ssh-*.ejemplo.com
+    service: tcp://127.0.0.1:22
+  - service: http_status:404
